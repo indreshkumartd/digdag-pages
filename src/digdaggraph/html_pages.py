@@ -95,23 +95,11 @@ def write_workflow_html_inline(svg_text: str, html_path: str, project: str, work
     if (zoom !== before) applyZoom();
   }}, {{ passive: false }});
 
-  function fitWhenReady(attempts=0) {{
-    const s = getSvgSize();
-    if ((s.w && s.h) || attempts > 10) {{
-      zoomFit();
-    }} else {{
-      requestAnimationFrame(() => setTimeout(() => fitWhenReady(attempts+1), 16));
-    }}
-  }}
-
+  // Default to 100% zoom instead of auto-fit
   applyZoom();
-  fitWhenReady();
 
-  let resizeTimer = null;
-  window.addEventListener('resize', () => {{
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => zoomFit(), 150);
-  }});
+  // Auto-fit is available via the "Fit" button in toolbar
+  // Users can manually click "Fit" if they want to fit to screen
 }})();
 </script>
 """
